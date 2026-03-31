@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>フランチャイズ加盟店募集 | GYM FIELD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --dark: #1a1a1a;
+  --green: #2d8c3c;
+  --orange: #e85d2a;
+  --orange-hover: #d14d1e;
+  --white: #ffffff;
+  --gray-bg: #f5f5f5;
+  --text-main: #333333;
+  --text-sub: #666666;
+  --font-jp: 'Noto Sans JP', sans-serif;
+  --font-en: 'Inter', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-jp); color: var(--text-main); line-height: 1.8; overflow-x: hidden; }
+
+/* ===== SHARED ===== */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.section-label--green { color: var(--green); }
+.section-label--green::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--green);
+}
+.section-label--white { color: rgba(255,255,255,0.6); }
+.section-label--white::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: rgba(255,255,255,0.3);
+}
+.section-heading {
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 64px;
+  line-height: 1.3;
+}
+.section-heading em {
+  font-style: normal;
+  color: var(--orange);
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 700;
+  padding: 18px 40px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(232,93,42,0.3);
+}
+.btn-primary:hover {
+  background: var(--orange-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(232,93,42,0.4);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 700;
+  padding: 18px 40px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.4);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.btn-secondary:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,0.08);
+}
+.btn-arrow {
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+.btn-primary:hover .btn-arrow,
+.btn-secondary:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Texture mixin */
+.texture-overlay { position: relative; }
+.texture-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="400" filter="url(%23n)" opacity="0.08"/></svg>') repeat;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== 1. TICKER BAR ===== */
+.ticker {
+  background: var(--dark);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 10px 0;
+}
+.ticker-track {
+  display: inline-flex;
+  animation: ticker-scroll 20s linear infinite;
+}
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 40px;
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ticker-item span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== 2. HEADER ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 0 48px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-logo {
+  font-family: var(--font-en);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--dark);
+  text-decoration: none;
+}
+.header-logo em { font-style: normal; color: var(--green); }
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.header-nav a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.header-nav a:hover { color: var(--green); }
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.header-cta:hover { background: var(--orange-hover); }
+
+/* ===== 3. HERO / FV ===== */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--dark);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80') center/cover no-repeat;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.45) 100%);
+}
+.hero-texture {
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="400" filter="url(%23n)" opacity="0.08"/></svg>') repeat;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 48px 96px;
+  width: 100%;
+}
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.hero-label::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--green);
+}
+.hero-title {
+  font-size: clamp(40px, 4.5vw, 48px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 24px;
+  max-width: 700px;
+}
+.hero-title strong { color: var(--orange); font-weight: 900; }
+.hero-sub {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.4;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+.hero-badge .check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--green);
+  border-radius: 50%;
+  font-size: 12px;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ===== 4. STRENGTHS (GFの強み) ===== */
+.strengths {
+  padding: 96px 48px;
+  background: var(--gray-bg);
+  position: relative;
+}
+.strengths::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="400" filter="url(%23n)" opacity="0.08"/></svg>') repeat;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+.strengths-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.strength-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  margin-bottom: 72px;
+}
+.strength-block:last-child { margin-bottom: 0; }
+.strength-block:nth-child(even) .strength-image { order: 2; }
+.strength-block:nth-child(even) .strength-content { order: 1; }
+.strength-image {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.strength-image-placeholder {
+  font-size: 14px;
+  color: var(--text-sub);
+  text-align: center;
+  padding: 24px;
+  line-height: 1.6;
+}
+.strength-number {
+  font-family: var(--font-en);
+  font-size: 72px;
+  font-weight: 800;
+  color: rgba(45,140,60,0.1);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.strength-tag {
+  display: inline-block;
+  background: var(--green);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+.strength-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+.strength-desc {
+  font-size: 16px;
+  color: var(--text-sub);
+  line-height: 1.9;
+}
+
+/* ===== 5. CTA BAND ===== */
+.cta-band {
+  padding: 80px 48px;
+  background: var(--dark);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="400" filter="url(%23n)" opacity="0.08"/></svg>') repeat;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.cta-band-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.cta-band-heading {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+.cta-band-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+.cta-band .btn-primary {
+  font-size: 18px;
+  padding: 20px 56px;
+}
+.cta-band-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.cta-band-link:hover { color: rgba(255,255,255,0.8); }
+
+/* ===== 6. CONTRACT (契約タイプ) ===== */
+.contract {
+  padding: 96px 48px;
+  background: var(--white);
+}
+.contract-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.contract-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 64px;
+}
+.contract-card {
+  background: var(--gray-bg);
+  border-radius: 16px;
+  padding: 40px 36px;
+  position: relative;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.contract-card:hover { border-color: var(--green); }
+.contract-card-badge {
+  display: inline-block;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+.contract-card-badge--fc {
+  background: var(--green);
+  color: var(--white);
+}
+.contract-card-badge--invest {
+  background: var(--orange);
+  color: var(--white);
+}
+.contract-card h3 {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.contract-card-sub {
+  font-size: 15px;
+  color: var(--text-sub);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+.contract-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.contract-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+.contract-card li::before {
+  content: '✓';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: var(--green);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+/* 初期費用テーブル */
+.cost-breakdown {
+  background: var(--gray-bg);
+  border-radius: 16px;
+  padding: 40px;
+}
+.cost-breakdown h3 {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 24px;
+}
+.cost-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.cost-item {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+.cost-item-label {
+  font-size: 13px;
+  color: var(--text-sub);
+  margin-bottom: 8px;
+}
+.cost-item-value {
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--dark);
+}
+.cost-item-value small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+.cost-total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--dark);
+  border-radius: 8px;
+  color: var(--white);
+}
+.cost-total-label {
+  font-size: 16px;
+  font-weight: 700;
+}
+.cost-total-value {
+  font-family: var(--font-en);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--orange);
+}
+.cost-total-value small {
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+}
+
+/* ===== 7. SUPPORT (サポート制度) ===== */
+.support {
+  padding: 96px 48px;
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+.support::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="400" filter="url(%23n)" opacity="0.08"/></svg>') repeat;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 0;
+}
+.support-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.support .section-heading {
+  color: var(--white);
+}
+.support .section-heading em {
+  color: var(--orange);
+}
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.support-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 32px 28px;
+  transition: background 0.3s;
+}
+.support-card:hover {
+  background: rgba(255,255,255,0.1);
+}
+.support-card-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--green);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.support-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.support-card p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+}
+
+/* ===== 8. MENU (提供メニュー) ===== */
+.menu {
+  padding: 96px 48px;
+  background: var(--white);
+  position: relative;
+}
+.menu::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="400" filter="url(%23n)" opacity="0.08"/></svg>') repeat;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+.menu-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.menu-card {
+  background: var(--gray-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.menu-card:hover { transform: translateY(-4px); }
+.menu-card-image {
+  aspect-ratio: 16/10;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.menu-card-image-placeholder {
+  font-size: 14px;
+  color: var(--text-sub);
+  text-align: center;
+  padding: 16px;
+  line-height: 1.6;
+}
+.menu-card-body {
+  padding: 28px 24px;
+}
+.menu-card-tag {
+  display: inline-block;
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--green);
+  color: var(--white);
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.menu-card h3 {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.menu-card p {
+  font-size: 14px;
+  color: var(--text-sub);
+  line-height: 1.8;
+}
+
+/* ===== 9. CONTACT (説明会予約・資料請求) ===== */
+.contact {
+  padding: 96px 48px;
+  background: var(--gray-bg);
+  position: relative;
+}
+.contact-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+.contact .section-heading {
+  margin-bottom: 16px;
+}
+.contact-sub {
+  font-size: 16px;
+  color: var(--text-sub);
+  margin-bottom: 48px;
+  line-height: 1.8;
+}
+.contact-form {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 48px 40px;
+  text-align: left;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+.form-group {
+  margin-bottom: 24px;
+}
+.form-group:last-of-type { margin-bottom: 32px; }
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.form-label .required {
+  display: inline-block;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-family: var(--font-jp);
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text-main);
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--green);
+}
+.form-textarea { resize: vertical; min-height: 120px; }
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-submit {
+  width: 100%;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--font-jp);
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+  box-shadow: 0 4px 20px rgba(232,93,42,0.3);
+}
+.form-submit:hover { background: var(--orange-hover); }
+.form-note {
+  font-size: 12px;
+  color: var(--text-sub);
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* ===== 10. FOOTER ===== */
+.footer {
+  padding: 48px;
+  background: var(--dark);
+  text-align: center;
+}
+.footer-logo {
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+.footer-logo em { font-style: normal; color: var(--green); }
+.footer-copy {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ===== 8.5 AREA (地域特集) ===== */
+.area {
+  padding: 96px 48px;
+  background: var(--gray-bg);
+  position: relative;
+}
+.area::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="400" filter="url(%23n)" opacity="0.08"/></svg>') repeat;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+.area-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.area-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.area-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.area-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+.area-card-image {
+  aspect-ratio: 16/9;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.area-card-image-placeholder {
+  font-size: 14px;
+  color: var(--text-sub);
+  text-align: center;
+  padding: 16px;
+}
+.area-card-region {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--green);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+.area-card-body {
+  padding: 20px 24px;
+}
+.area-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.area-card p {
+  font-size: 13px;
+  color: var(--text-sub);
+  line-height: 1.7;
+}
+.area-card-arrow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+  margin-top: 12px;
+}
+
+/* ===== 8.7 BLOG (ブログ) ===== */
+.blog {
+  padding: 96px 48px;
+  background: var(--white);
+}
+.blog-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.blog-card {
+  background: var(--gray-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+.blog-card-image {
+  aspect-ratio: 16/9;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.blog-card-image-placeholder {
+  font-size: 14px;
+  color: var(--text-sub);
+  text-align: center;
+  padding: 16px;
+}
+.blog-card-body {
+  padding: 20px 24px;
+}
+.blog-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.blog-card-date {
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+.blog-card-cat {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--dark);
+  color: var(--white);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.blog-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.blog-more {
+  text-align: center;
+}
+.blog-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dark);
+  text-decoration: none;
+  padding: 14px 40px;
+  border: 2px solid var(--dark);
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+.blog-more a:hover {
+  background: var(--dark);
+  color: var(--white);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 820px) {
+  .header { padding: 0 20px; height: 60px; }
+  .header-nav { display: none; }
+  .hero-inner { padding: 80px 24px 64px; }
+  .hero-title { font-size: 40px; }
+  .hero-badges { flex-direction: column; }
+  .hero-ctas { flex-direction: column; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  .strengths { padding: 64px 20px; }
+  .strength-block { grid-template-columns: 1fr; gap: 32px; }
+  .strength-block:nth-child(even) .strength-image { order: 0; }
+  .strength-block:nth-child(even) .strength-content { order: 0; }
+  .strength-number { font-size: 56px; }
+  .strength-title { font-size: 22px; }
+  .cta-band { padding: 64px 24px; }
+  .cta-band .btn-primary { width: 100%; justify-content: center; padding: 18px 32px; }
+  .contract { padding: 64px 20px; }
+  .contract-cards { grid-template-columns: 1fr; }
+  .cost-grid { grid-template-columns: 1fr 1fr; }
+  .cost-total-value { font-size: 24px; }
+  .support { padding: 64px 20px; }
+  .support-grid { grid-template-columns: 1fr; }
+  .menu { padding: 64px 20px; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .contact { padding: 64px 20px; }
+  .contact-form { padding: 32px 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .area { padding: 64px 20px; }
+  .area-grid { grid-template-columns: 1fr; }
+  .blog { padding: 64px 20px; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .footer { padding: 32px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TICKER BAR -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><span></span>Franchise Partner Wanted</div>
+    <div class="ticker-item"><span></span>加盟店募集中</div>
+    <div class="ticker-item"><span></span>Franchise Partner Wanted</div>
+    <div class="ticker-item"><span></span>加盟店募集中</div>
+    <div class="ticker-item"><span></span>Franchise Partner Wanted</div>
+    <div class="ticker-item"><span></span>加盟店募集中</div>
+    <div class="ticker-item"><span></span>Franchise Partner Wanted</div>
+    <div class="ticker-item"><span></span>加盟店募集中</div>
+    <div class="ticker-item"><span></span>Franchise Partner Wanted</div>
+    <div class="ticker-item"><span></span>加盟店募集中</div>
+    <div class="ticker-item"><span></span>Franchise Partner Wanted</div>
+    <div class="ticker-item"><span></span>加盟店募集中</div>
+  </div>
+</div>
+
+<!-- 2. HEADER -->
+<header class="header">
+  <a href="#" class="header-logo">GYM <em>FIELD</em></a>
+  <nav>
+    <ul class="header-nav">
+      <li><a href="#strengths">GFの強み</a></li>
+      <li><a href="#contract">契約タイプ</a></li>
+      <li><a href="#support">サポート制度</a></li>
+      <li><a href="#menu">提供メニュー</a></li>
+      <li><a href="#area">地域特集</a></li>
+      <li><a href="#contact" class="header-cta">説明会予約 <span>→</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- 3. HERO / FV -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-inner">
+    <div class="hero-label">Franchise Partner</div>
+    <h1 class="hero-title">
+      <strong>最短3ヶ月</strong>で黒字化。<br>
+      新時代のフィットネス投資。
+    </h1>
+    <p class="hero-sub">
+      初年度営業利益370万円達成。最低10坪の省スペースで開業可能。<br>
+      経営コンサルティング会社が集客から運営までワンストップでサポート。
+    </p>
+    <div class="hero-badges">
+      <div class="hero-badge"><span class="check">&#10003;</span>最短1年で投資回収</div>
+      <div class="hero-badge"><span class="check">&#10003;</span>運営代行プランあり</div>
+      <div class="hero-badge"><span class="check">&#10003;</span>未経験からの参入OK</div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">無料で個別説明会に参加する <span class="btn-arrow">→</span></a>
+      <a href="#" class="btn-secondary">資料をダウンロード <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. STRENGTHS (GFの強み) -->
+<section class="strengths" id="strengths">
+  <div class="strengths-inner">
+    <div class="section-label section-label--green">Strengths</div>
+    <h2 class="section-heading">GYM FIELDが選ばれる<em>4つの理由</em></h2>
+
+    <div class="strength-block">
+      <div class="strength-image">
+        <div class="strength-image-placeholder">キッズ〜シニア トレーニング風景<br>（全年齢対応イメージ）</div>
+      </div>
+      <div class="strength-content">
+        <div class="strength-number">01</div>
+        <div class="strength-tag">TARGET</div>
+        <h3 class="strength-title">全年齢対応 × 幅広い出店エリア</h3>
+        <p class="strength-desc">キッズからシニアまで。住宅地の小規模スペースでも開業可能。競合を避けた地域密着経営で、安定した集客を実現します。従来のジムが取りこぼしてきた層を丸ごと獲得できるビジネスモデルです。</p>
+      </div>
+    </div>
+
+    <div class="strength-block">
+      <div class="strength-image">
+        <div class="strength-image-placeholder">HYROX トレーニング風景<br>（日本唯一の法人提供）</div>
+      </div>
+      <div class="strength-content">
+        <div class="strength-number">02</div>
+        <div class="strength-tag">ONLY ONE</div>
+        <h3 class="strength-title">日本唯一のHYROX提供</h3>
+        <p class="strength-desc">日本国内で唯一、法人としてHYROXを提供。フィットネスとレースを融合させた新感覚プログラムが、他社には真似できない強力な差別化要因になります。</p>
+      </div>
+    </div>
+
+    <div class="strength-block">
+      <div class="strength-image">
+        <div class="strength-image-placeholder">トレーナースクール 研修風景<br>（NESTA公認 × Reebok公認）</div>
+      </div>
+      <div class="strength-content">
+        <div class="strength-number">03</div>
+        <div class="strength-tag">HUMAN</div>
+        <h3 class="strength-title">トレーナースクール連携で人材確保</h3>
+        <p class="strength-desc">NESTA公認 × Reebok公認のトレーナーを安定的に輩出。採用に困らない仕組みが、オーナー様の負担を大幅に軽減します。人材不足の業界で、この安定供給は大きな武器です。</p>
+      </div>
+    </div>
+
+    <div class="strength-block">
+      <div class="strength-image">
+        <div class="strength-image-placeholder">グループレッスン風景<br>（高単価 × 高継続率）</div>
+      </div>
+      <div class="strength-content">
+        <div class="strength-number">04</div>
+        <div class="strength-tag">REVENUE</div>
+        <h3 class="strength-title">低投資 × 高単価 × 高継続率</h3>
+        <p class="strength-desc">グループレッスンで1レッスン単価を最大化。女性会員比率が高く、リファラル入会で高い継続率を維持。最短3ヶ月で黒字化、最短1年で投資回収を実現しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CTA BAND -->
+<section class="cta-band">
+  <div class="cta-band-inner">
+    <h2 class="cta-band-heading">まずは話を聞いてみませんか？</h2>
+    <p class="cta-band-sub">オンラインでも対面でも、個別にご説明いたします。<br>無理な勧誘は一切ありません。</p>
+    <a href="#contact" class="btn-primary">無料で個別説明会に参加する <span class="btn-arrow">→</span></a>
+    <br>
+    <a href="#" class="cta-band-link">資料だけ見たい方はこちら →</a>
+  </div>
+</section>
+
+<!-- 6. CONTRACT (契約タイプ) -->
+<section class="contract" id="contract">
+  <div class="contract-inner">
+    <div class="section-label section-label--green">Contract</div>
+    <h2 class="section-heading"><em>2つ</em>の契約タイプ</h2>
+
+    <div class="contract-cards">
+      <div class="contract-card">
+        <div class="contract-card-badge contract-card-badge--fc">Standard FC</div>
+        <h3>通常フランチャイズ</h3>
+        <p class="contract-card-sub">自ら経営に携わりたいオーナー様向け</p>
+        <ul>
+          <li>店舗運営の主体はオーナー様</li>
+          <li>FC本部が集客・採用・運営をサポート</li>
+          <li>ロイヤリティ: 売上の15〜17%（上限45万円）</li>
+        </ul>
+      </div>
+      <div class="contract-card">
+        <div class="contract-card-badge contract-card-badge--invest">Investment FC</div>
+        <h3>投資型フランチャイズ</h3>
+        <p class="contract-card-sub">経営は任せたいオーナー様向け</p>
+        <ul>
+          <li>FC本部が全業務を代行</li>
+          <li>オーナー様は投資 + 意思決定のみ</li>
+          <li>異業種・副業からでも参入可能</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cost-breakdown">
+      <h3>初期費用の目安</h3>
+      <div class="cost-grid">
+        <div class="cost-item">
+          <div class="cost-item-label">加盟金</div>
+          <div class="cost-item-value">180<small>万円</small></div>
+        </div>
+        <div class="cost-item">
+          <div class="cost-item-label">物件取得</div>
+          <div class="cost-item-value">50〜100<small>万円</small></div>
+        </div>
+        <div class="cost-item">
+          <div class="cost-item-label">内装工事</div>
+          <div class="cost-item-value">100〜300<small>万円</small></div>
+        </div>
+        <div class="cost-item">
+          <div class="cost-item-label">設備導入</div>
+          <div class="cost-item-value">50〜150<small>万円</small></div>
+        </div>
+        <div class="cost-item">
+          <div class="cost-item-label">人材教育</div>
+          <div class="cost-item-value">30<small>万円</small></div>
+        </div>
+        <div class="cost-item">
+          <div class="cost-item-label">初期販促</div>
+          <div class="cost-item-value">50〜100<small>万円</small></div>
+        </div>
+      </div>
+      <div class="cost-total">
+        <div class="cost-total-label">合計</div>
+        <div class="cost-total-value">430〜780<small>万円</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. SUPPORT (サポート制度) -->
+<section class="support" id="support">
+  <div class="support-inner">
+    <div class="section-label section-label--white">Support</div>
+    <h2 class="section-heading">経営コンサルティング会社による<br><em>ワンストップサポート</em></h2>
+
+    <div class="support-grid">
+      <div class="support-card">
+        <div class="support-card-icon">📊</div>
+        <h3>マーケティング</h3>
+        <p>プロのマーケターによる広告・SNS集客戦略。開業前から集客を開始し、オープン初月から会員獲得を狙います。</p>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">🏢</div>
+        <h3>物件調査</h3>
+        <p>出店エリアの競合調査から内見同行まで。データに基づいた立地選定で、失敗リスクを最小化します。</p>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">🎨</div>
+        <h3>店舗デザイン</h3>
+        <p>GYM FIELDの雰囲気を踏襲しつつ、物件に最適化した空間設計。ブランド統一感と独自性を両立します。</p>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">👤</div>
+        <h3>トレーナー採用</h3>
+        <p>トレーナースクールとの連携で質の高い人材を安定確保。面接サポートから研修までフルカバーします。</p>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">⚙️</div>
+        <h3>ツール選定</h3>
+        <p>予約システム・決済・顧客管理など、運営に必要なツールをパッケージで導入。IT面の悩みをゼロに。</p>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">🔄</div>
+        <h3>店舗運営サポート</h3>
+        <p>開業後も継続的に運営を支援。売上データ分析、改善提案、トレーナーフォローアップを実施します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. MENU (提供メニュー) -->
+<section class="menu" id="menu">
+  <div class="menu-inner">
+    <div class="section-label section-label--green">Menu</div>
+    <h2 class="section-heading">GYM FIELDの<em>提供メニュー</em></h2>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-image">
+          <div class="menu-card-image-placeholder">ファンクショナルトレーニング風景</div>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-tag">Functional</div>
+          <h3>ファンクショナルトレーニング</h3>
+          <p>カラダをコントロールし日常の動きを改善。キッズの運動能力向上からシニアの健康寿命延伸まで、全年齢に対応するコアプログラム。</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-image">
+          <div class="menu-card-image-placeholder">HYROX レース風景</div>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-tag">HYROX</div>
+          <h3>HYROX</h3>
+          <p>フィットネスとレースを融合した新感覚プログラム。日本国内で唯一、法人として提供可能。上級者の満足度を高め、強力な差別化要因に。</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-image">
+          <div class="menu-card-image-placeholder">法人向け研修・チームビルディング</div>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-tag">Corporate</div>
+          <h3>法人向け研修</h3>
+          <p>企業の健康経営をサポート。チームビルディングやストレスマネジメントプログラムで、法人顧客という新たな収益源を確保できます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. AREA (地域特集) -->
+<section class="area" id="area">
+  <div class="area-inner">
+    <div class="section-label section-label--green">Area</div>
+    <h2 class="section-heading"><em>出店可能</em>エリア</h2>
+
+    <div class="area-grid">
+      <a href="#" class="area-card">
+        <div class="area-card-image">
+          <div class="area-card-region">東京都</div>
+          <div class="area-card-image-placeholder">東京エリア イメージ写真</div>
+        </div>
+        <div class="area-card-body">
+          <h3>東京都で開業する</h3>
+          <p>人口密集エリアでの高需要。駅近物件から住宅地まで、多彩な立地戦略が可能です。</p>
+          <div class="area-card-arrow">詳しく見る →</div>
+        </div>
+      </a>
+      <a href="#" class="area-card">
+        <div class="area-card-image">
+          <div class="area-card-region">愛知県</div>
+          <div class="area-card-image-placeholder">愛知エリア イメージ写真</div>
+        </div>
+        <div class="area-card-body">
+          <h3>愛知県で開業する</h3>
+          <p>柳津店の実績ベースエリア。中部圏のフィットネス需要に応える地域密着モデル。</p>
+          <div class="area-card-arrow">詳しく見る →</div>
+        </div>
+      </a>
+      <a href="#" class="area-card">
+        <div class="area-card-image">
+          <div class="area-card-region">神奈川県</div>
+          <div class="area-card-image-placeholder">神奈川エリア イメージ写真</div>
+        </div>
+        <div class="area-card-body">
+          <h3>神奈川県で開業する</h3>
+          <p>横浜・川崎を中心に、ファミリー層が厚い住宅地での展開が期待できるエリアです。</p>
+          <div class="area-card-arrow">詳しく見る →</div>
+        </div>
+      </a>
+      <a href="#" class="area-card">
+        <div class="area-card-image">
+          <div class="area-card-region">埼玉県</div>
+          <div class="area-card-image-placeholder">埼玉エリア イメージ写真</div>
+        </div>
+        <div class="area-card-body">
+          <h3>埼玉県で開業する</h3>
+          <p>都心へのアクセスが良く、ベッドタウンの子育て世代が主要ターゲットとなるエリア。</p>
+          <div class="area-card-arrow">詳しく見る →</div>
+        </div>
+      </a>
+      <a href="#" class="area-card">
+        <div class="area-card-image">
+          <div class="area-card-region">岐阜県</div>
+          <div class="area-card-image-placeholder">岐阜エリア イメージ写真</div>
+        </div>
+        <div class="area-card-body">
+          <h3>岐阜県で開業する</h3>
+          <p>柳津店の直営成功実績あり。家賃の安さと地域密着の強みを活かせるエリアです。</p>
+          <div class="area-card-arrow">詳しく見る →</div>
+        </div>
+      </a>
+      <a href="#" class="area-card">
+        <div class="area-card-image">
+          <div class="area-card-region">その他</div>
+          <div class="area-card-image-placeholder">全国対応 イメージ</div>
+        </div>
+        <div class="area-card-body">
+          <h3>その他のエリアで開業する</h3>
+          <p>上記以外のエリアでも出店可能。まずはお気軽にご相談ください。</p>
+          <div class="area-card-arrow">お問い合わせ →</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 10. BLOG (ブログ) -->
+<section class="blog" id="blog">
+  <div class="blog-inner">
+    <div class="section-label section-label--green">Blog</div>
+    <h2 class="section-heading">お役立ち<em>コラム</em></h2>
+
+    <div class="blog-grid">
+      <a href="#" class="blog-card">
+        <div class="blog-card-image">
+          <div class="blog-card-image-placeholder">ジムFC開業 イメージ</div>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-date">2026.03.15</span>
+            <span class="blog-card-cat">開業ノウハウ</span>
+          </div>
+          <h3>フィットネスジムFCの開業費用を徹底解説。初期投資はいくら必要？</h3>
+        </div>
+      </a>
+      <a href="#" class="blog-card">
+        <div class="blog-card-image">
+          <div class="blog-card-image-placeholder">オーナーインタビュー イメージ</div>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-date">2026.03.08</span>
+            <span class="blog-card-cat">オーナーの声</span>
+          </div>
+          <h3>異業種から参入して1年で黒字化。柳津店オーナーが語る成功の秘訣</h3>
+        </div>
+      </a>
+      <a href="#" class="blog-card">
+        <div class="blog-card-image">
+          <div class="blog-card-image-placeholder">フィットネス市場 グラフ</div>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-date">2026.02.28</span>
+            <span class="blog-card-cat">業界動向</span>
+          </div>
+          <h3>2026年フィットネス業界の最新トレンド。今からFC参入すべき3つの理由</h3>
+        </div>
+      </a>
+    </div>
+    <div class="blog-more">
+      <a href="#">ブログ一覧を見る <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 11. CTA BAND (2nd) -->
+<section class="cta-band">
+  <div class="cta-band-inner">
+    <h2 class="cta-band-heading">あなたの地域で、<br>GYM FIELDを始めませんか？</h2>
+    <p class="cta-band-sub">まずは個別説明会で、あなたの状況に合わせた<br>収益シミュレーションをご提案します。</p>
+    <a href="#contact" class="btn-primary">無料で個別説明会に参加する <span class="btn-arrow">→</span></a>
+    <br>
+    <a href="#" class="cta-band-link">資料だけ見たい方はこちら →</a>
+  </div>
+</section>
+
+<!-- 10. CONTACT (説明会予約・資料請求) -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label section-label--green">Contact</div>
+    <h2 class="section-heading">説明会予約・<em>資料請求</em></h2>
+    <p class="contact-sub">下記フォームからお気軽にお問い合わせください。<br>オンライン・対面どちらでも対応可能です。</p>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">お名前 <span class="required">必須</span></label>
+          <input type="text" class="form-input" placeholder="山田 太郎">
+        </div>
+        <div class="form-group">
+          <label class="form-label">電話番号 <span class="required">必須</span></label>
+          <input type="tel" class="form-input" placeholder="090-1234-5678">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">メールアドレス <span class="required">必須</span></label>
+        <input type="email" class="form-input" placeholder="example@email.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">ご希望の形式</label>
+          <select class="form-select">
+            <option value="">選択してください</option>
+            <option>オンライン説明会</option>
+            <option>対面説明会</option>
+            <option>資料請求のみ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">開業希望エリア</label>
+          <input type="text" class="form-input" placeholder="例: 東京都、愛知県">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ご質問・備考</label>
+        <textarea class="form-textarea" placeholder="気になることがあればお気軽にご記入ください"></textarea>
+      </div>
+      <button type="submit" class="form-submit">無料で説明会に申し込む →</button>
+      <p class="form-note">※ 送信後、担当者より1営業日以内にご連絡いたします。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">GYM <em>FIELD</em></div>
+  <p class="footer-copy">&copy; 2026 GYM FIELD / 株式会社くじら. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
